@@ -82,6 +82,14 @@ return {
       })
       vim.lsp.config("ruff", {
         capabilities = caps,
+        -- корень = ближайший pyproject/ruff.toml (или папка файла), а не весь git-репо:
+        -- ruff читает все pyproject.toml под корнем, и один битый (шаблон cookiecutter
+        -- с {{ … }}) даёт «Error while resolving settings from workspace»
+        root_dir = function(bufnr, on_dir)
+          local f = vim.api.nvim_buf_get_name(bufnr)
+          on_dir(vim.fs.root(f, { "ruff.toml", ".ruff.toml", "pyproject.toml" }) or vim.fs.dirname(f))
+        end,
+        init_options = { settings = { exclude = { "**/*cookiecutter*" } } },
         on_attach = function(client)
           client.server_capabilities.hoverProvider = false
         end,
