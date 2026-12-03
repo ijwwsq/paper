@@ -4,12 +4,12 @@
 #   .\install.ps1 -Vault D:\notes\vault   + сниппет paper.css в Obsidian
 #   .\install.ps1 -Widgets                + виджеты рабочего стола (в автозагрузку)
 #   .\install.ps1 -All -Vault ...         всё сразу
-#   .\install.ps1 -Theme gruvbox          тёмная тема (по умолчанию paper) — Alacritty и виджеты;
+#   .\install.ps1 -Theme gruvbox          тёмная тема: gruvbox или vscode (по умолчанию paper) — Alacritty и виджеты;
 #                                         в WSL то же самое: THEME="gruvbox" в ~/.config/paper/config
 #
 # Существующие файлы уходят в *.bak-<дата>. Ничего не требует прав администратора.
 param([string]$Vault, [switch]$Widgets, [switch]$All, [switch]$NoFont,
-      [ValidateSet('paper', 'gruvbox')][string]$Theme = 'paper')
+      [ValidateSet('paper', 'gruvbox', 'vscode')][string]$Theme = 'paper')
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'

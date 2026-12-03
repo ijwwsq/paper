@@ -93,7 +93,8 @@ o.laststatus    = 3
 o.pumheight     = 10
 local theme = require("paper.theme")    -- THEME= в ~/.config/paper/config
 o.background = theme.dark and "dark" or o.background:get()
-if theme.colors ~= "gruvbox" then vim.cmd.colorscheme(theme.colors) end   -- gruvbox ставится плагином (lua/plugins/ui.lua)
+-- свои схемы (colors/*.lua) ставим сразу, gruvbox и vscode — плагины (lua/plugins/ui.lua)
+if theme.colors == "paper" or theme.colors == "concoctis" then vim.cmd.colorscheme(theme.colors) end
 
 require("lazy").setup("plugins", {
   install = { colorscheme = { theme.colors, "paper" } },

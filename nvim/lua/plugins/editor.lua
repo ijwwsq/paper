@@ -8,7 +8,7 @@ return {
     main = "nvim-treesitter.configs",
     opts = {
       ensure_installed = {
-        "python", "rust", "lua", "vim", "vimdoc", "bash",
+        "python", "rust", "c", "cpp", "make", "cmake", "lua", "vim", "vimdoc", "bash",
         "json", "toml", "yaml", "markdown", "markdown_inline",
         "html", "css", "javascript", "typescript",
       },

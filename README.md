@@ -6,7 +6,7 @@
 </pre>
 
 светлый фон, графитовый текст, приглушённые цвета, JetBrains Mono везде.
-или тёмный [gruvbox](#темы) — одной строкой в конфиге.
+или тёмный [gruvbox](#темы) / VS Code Dark Modern — одной строкой в конфиге.
 задачи живут в заметках дня Obsidian, а управляются из терминала.
 
 <p align="center"><img src="docs/terminal.png" width="720" alt="терминал: сводка и t"></p>
@@ -23,10 +23,10 @@
 | **keys** | шпаргалка по всем клавишам — командой `keys` или `F1` прямо в tmux |
 | **alacritty** | бумажная палитра, блочный курсор, `Ctrl+V` / `Ctrl+Shift+C`, кириллица в хоткеях |
 | **mini** | промпт `dir $ ` для oh-my-zsh, без ничего лишнего |
-| **nvim** | тема paper, тихая строка состояния, поиск, дерево, git, LSP для Python/Rust, стартовый экран с котом и задачами, `:T` для задач |
+| **nvim** | тема paper, тихая строка состояния, поиск, дерево, git, LSP для Python/Rust/C, стартовый экран с котом и задачами, `:T` для задач |
 | **виджеты** | часы, календарь с задачами, VPN, графики cpu/mem/net, напоминания Windows за 15 минут |
 | **obsidian · vs code** | сниппет и цвета в той же палитре (у vs code есть тёмная версия и gruvbox) |
-| **темы** | `paper` (светлая) или `gruvbox` (тёмная) — терминал, tmux, nvim, виджеты |
+| **темы** | `paper` (светлая), `gruvbox` или `vscode` (тёмные) — терминал, tmux, nvim, виджеты |
 | **обои** | конвертер фото → ASCII ровно под разрешение монитора |
 
 <p align="center"><img src="docs/widgets.png" width="560" alt="виджеты"></p>
@@ -88,11 +88,11 @@ t report week·month   время за период      t stats [month] зак�
 конфиг в [`nvim/`](nvim), ставится тем же `install.sh`, плагины тянет lazy.nvim при первом запуске.
 тема — своя [`colors/paper.lua`](nvim/colors/paper.lua) (есть тёмная: `:set background=dark`),
 с `THEME="gruvbox"` — [gruvbox.nvim](https://github.com/ellisonleao/gruvbox.nvim).
-только для nvim можно `NVIM_COLORS="concoctis"` — порт VS Code-темы gruvboxConcoctis dark hard ([`colors/concoctis.lua`](nvim/colors/concoctis.lua)).
+только для nvim можно `NVIM_COLORS="vscode"` — VS Code Dark Modern ([vscode.nvim](https://github.com/Mofiqul/vscode.nvim)) или `NVIM_COLORS="concoctis"` — порт VS Code-темы gruvboxConcoctis dark hard ([`colors/concoctis.lua`](nvim/colors/concoctis.lua)).
 
 ```
 пробел — лидер            Ctrl+P  файлы      Ctrl+F  поиск по тексту     пробел e  дерево
-Ctrl+Space  варианты автодополнения (само не всплывает)                  K  документация
+автодополнение всплывает само, Tab — выбор, Enter — принять          K  документация
 gd  к определению   gr  ссылки   пробел rn  переименовать   пробел ca  действия
 пробел tt  задачи   пробел ta  добавить   пробел ts  начать   пробел td  готово
 пробел tn  заметка  пробел tl  лог        :T любая команда t             пробел  — подсказки клавиш
@@ -119,7 +119,8 @@ POPUP=1                                    # сводка при открыти�
 
 ## темы
 
-две палитры: **paper** — светлая бумага, **gruvbox** — тёплая тёмная ([gruvbox](https://github.com/morhetz/gruvbox), medium).
+три палитры: **paper** — светлая бумага, **gruvbox** — тёплая тёмная ([gruvbox](https://github.com/morhetz/gruvbox), medium),
+**vscode** — VS Code Dark Modern: фон редактора #1f1f1f, цвета терминала из подсветки редактора, nvim — [vscode.nvim](https://github.com/Mofiqul/vscode.nvim).
 
 <p align="center"><img src="docs/terminal-gruvbox.png" width="560" alt="терминал в gruvbox">
 <img src="docs/widgets-gruvbox.png" width="400" alt="виджеты в gruvbox"></p>
@@ -134,15 +135,15 @@ sed -i 's/^THEME=.*/THEME="gruvbox"/' ~/.config/paper/config && bash ~/paper/ins
 .\install.ps1 -Theme gruvbox -Widgets
 ```
 
-| | paper | gruvbox |
-|---|---|---|
-| alacritty | [`themes/paper.toml`](alacritty/themes/paper.toml) | [`themes/gruvbox.toml`](alacritty/themes/gruvbox.toml) |
-| tmux | [`themes/paper.conf`](tmux/themes/paper.conf) | [`themes/gruvbox.conf`](tmux/themes/gruvbox.conf) |
-| nvim | `colors/paper.lua` | gruvbox.nvim |
-| виджеты | `"theme": "paper"` | `"theme": "gruvbox"` (+ `"font": "Inter"`, если положить шрифт в `fonts\`) |
-| vs code | [`paper-*.jsonc`](vscode) | [`gruvbox.jsonc`](vscode/gruvbox.jsonc) + `jdinhlife.gruvbox` |
-| obsidian | сниппет | тема «Obsidian gruvbox» + тот же сниппет |
-| обои | `ascii_photo.py` | он же, потом `tools/ascii_tint.py` |
+| | paper | gruvbox | vscode |
+|---|---|---|---|
+| alacritty | [`themes/paper.toml`](alacritty/themes/paper.toml) | [`themes/gruvbox.toml`](alacritty/themes/gruvbox.toml) | [`themes/vscode.toml`](alacritty/themes/vscode.toml) |
+| tmux | [`themes/paper.conf`](tmux/themes/paper.conf) | [`themes/gruvbox.conf`](tmux/themes/gruvbox.conf) | [`themes/vscode.conf`](tmux/themes/vscode.conf) |
+| nvim | `colors/paper.lua` | gruvbox.nvim | vscode.nvim |
+| виджеты | `"theme": "paper"` | `"theme": "gruvbox"` (+ `"font": "Inter"`, если положить шрифт в `fonts\`) | `"theme": "vscode"` |
+| vs code | [`paper-*.jsonc`](vscode) | [`gruvbox.jsonc`](vscode/gruvbox.jsonc) + `jdinhlife.gruvbox` | встроенная Dark Modern |
+| obsidian | сниппет | тема «Obsidian gruvbox» + тот же сниппет | тёмная тема по умолчанию + сниппет |
+| обои | `ascii_photo.py` | он же, потом `tools/ascii_tint.py` | `ascii_tint.py … 0 vscode` |
 
 ## палитра
 
@@ -156,7 +157,7 @@ sed -i 's/^THEME=.*/THEME="gruvbox"/' ~/.config/paper/config && bash ~/paper/ins
 python tools/ascii_photo.py фото.jpg обои.png 1920 1080 13 JetBrainsMono-Bold.ttf [ширина_полосы_слева]
 ```
 
-для gruvbox: `python tools/ascii_tint.py обои.png обои-gruvbox.png` — перекрашивает в тёмную.
+тёмные версии: `python tools/ascii_tint.py обои.png обои-тёмные.png [полоса_слева] [gruvbox|vscode]`.
 
 рендерь ровно в разрешение монитора — тогда символы чёткие. тёмные места заливаются фактурой
 из `@ # % & $`, тонкие линии — штрихами `/ \ | -`.

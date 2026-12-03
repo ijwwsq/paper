@@ -1,7 +1,7 @@
 -- paper.theme — which palette to use, from ~/.config/paper/config:
---   THEME="paper" | "gruvbox"       the whole setup (terminal, tmux, widgets, nvim)
+--   THEME="paper" | "gruvbox" | "vscode"   the whole setup (terminal, tmux, widgets, nvim)
 --   NVIM_COLORS="concoctis"         optional: a different colorscheme for nvim only
---                                   (paper | gruvbox | concoctis = VS Code "gruvboxConcoctis dark hard")
+--                                   (paper | gruvbox | vscode = VS Code Dark Modern | concoctis = VS Code "gruvboxConcoctis dark hard")
 local M = { name = "paper" }
 
 local cfg = vim.fn.expand("~/.config/paper/config")
@@ -13,6 +13,6 @@ if vim.fn.filereadable(cfg) == 1 then
   end
 end
 
-M.colors = M.colors or (M.name == "gruvbox" and "gruvbox" or "paper")
-M.dark = M.colors ~= "paper" or M.name == "gruvbox"
+M.colors = M.colors or ((M.name == "gruvbox" or M.name == "vscode") and M.name or "paper")
+M.dark = M.colors ~= "paper" or M.name ~= "paper"
 return M

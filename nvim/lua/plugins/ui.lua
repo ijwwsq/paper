@@ -1,5 +1,5 @@
 return {
-  -- цветовая схема: colors/paper.lua и colors/concoctis.lua свои, gruvbox — этот плагин
+  -- цветовая схема: colors/paper.lua и colors/concoctis.lua свои, gruvbox и vscode — плагины
   {
     "ellisonleao/gruvbox.nvim",
     lazy = false,
@@ -21,6 +21,29 @@ return {
       vim.cmd.colorscheme("gruvbox")
     end,
   },
+  -- NVIM_COLORS="vscode" → VS Code Dark Modern
+  {
+    "Mofiqul/vscode.nvim",
+    lazy = false,
+    priority = 1000,
+    cond = function() return require("paper.theme").colors == "vscode" end,
+    config = function()
+      require("vscode").setup({
+        style = "dark",
+        italic_comments = false,
+        underline_links = true,
+        group_overrides = {
+          SignColumn  = { bg = "NONE" },
+          PaperArt    = { fg = "#6e7681" },
+          PaperTitle  = { fg = "#cccccc", bold = true },
+          PaperDim    = { fg = "#9d9d9d" },
+          PaperKey    = { fg = "#4fc1ff", bold = true },
+          PaperAccent = { fg = "#dcdcaa" },
+        },
+      })
+      vim.cmd.colorscheme("vscode")
+    end,
+  },
 
   -- ---------- статусбар: тихая строка в палитре темы --------------------------
   {
@@ -30,7 +53,8 @@ return {
       local colors = require("paper.theme").colors
       local gruvbox = colors == "gruvbox"
       local dark = vim.o.background == "dark"
-      local c = colors == "concoctis" and { bg = "#171819", fg = "#a89984", dim = "#928374", ink = "#d4be98", blue = "#d8a657", green = "#a9b665", red = "#ea6962", yellow = "#e78a4e" }
+      local c = colors == "vscode" and { bg = "#181818", fg = "#cccccc", dim = "#9d9d9d", ink = "#e0e0e0", blue = "#4fc1ff", green = "#89d185", red = "#f48771", yellow = "#dcdcaa" }
+             or colors == "concoctis" and { bg = "#171819", fg = "#a89984", dim = "#928374", ink = "#d4be98", blue = "#d8a657", green = "#a9b665", red = "#ea6962", yellow = "#e78a4e" }
              or gruvbox and { bg = "#3c3836", fg = "#d5c4a1", dim = "#928374", ink = "#ebdbb2", blue = "#fabd2f", green = "#b8bb26", red = "#fb4934", yellow = "#fe8019" }
              or dark and { bg = "#222220", fg = "#a8a8a2", dim = "#6b6b67", ink = "#d6d6d0", blue = "#7c8fc4", green = "#7fa37c", red = "#c46f66", yellow = "#c4a15c" }
              or { bg = "#f6f6f3", fg = "#55554f", dim = "#8c8c88", ink = "#2f2f2f", blue = "#5b6fa8", green = "#5e8a5c", red = "#b5584e", yellow = "#a5803a" }

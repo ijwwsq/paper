@@ -6,9 +6,9 @@ return {
     event = "InsertEnter",
     dependencies = { "L3MON4D3/LuaSnip" },
     opts = {
-      -- спокойный режим: меню само не всплывает
-      --   <C-space> — показать варианты; <Tab>/<S-Tab> — навигация;
-      --   <CR> — принять; <C-e> — закрыть; <C-k> — документация
+      -- как в VS Code: меню и документация всплывают сами при наборе
+      --   <Tab>/<S-Tab> — навигация; <CR> — принять; <C-e> — закрыть;
+      --   <C-space> — показать вручную; <C-k> — документация вкл/выкл
       keymap = {
         preset = "enter",
         ["<Tab>"]   = { "select_next", "snippet_forward",  "fallback" },
@@ -19,12 +19,12 @@ return {
       completion = {
         keyword = { range = "prefix" },
         trigger = {
-          show_on_keyword = false,
-          show_on_trigger_character = false,
-          show_on_insert_on_trigger_character = false,
+          show_on_keyword = true,
+          show_on_trigger_character = true,
+          show_on_insert_on_trigger_character = true,
         },
         menu = {
-          auto_show = false,
+          auto_show = true,
           border = "rounded",
           draw = {
             treesitter = { "lsp" },
@@ -35,7 +35,8 @@ return {
           },
         },
         documentation = {
-          auto_show = false,
+          auto_show = true,
+          auto_show_delay_ms = 200,
           window = { border = "rounded" },
         },
         list = { selection = { preselect = true, auto_insert = false } },
@@ -127,10 +128,20 @@ return {
         },
       })
 
+      -- C / C++: clangd — дополнение, документация из заголовков, ошибки, переход к определению
+      vim.lsp.config("clangd", {
+        capabilities = caps,
+        cmd = {
+          "clangd", "--background-index", "--clang-tidy",
+          "--completion-style=detailed", "--function-arg-placeholders",
+          "--header-insertion=iwyu", "--fallback-style=llvm",
+        },
+      })
+
       -- mason ставит серверы (ruff не через mason — он ставится как standalone
       -- бинарь в ~/.local/bin, чтобы обойти python3-venv sudo-требование)
       require("mason-lspconfig").setup({
-        ensure_installed = { "pyright", "rust_analyzer", "lua_ls" },
+        ensure_installed = { "pyright", "rust_analyzer", "lua_ls", "clangd" },
         automatic_enable = true,
       })
       -- ruff — из системного PATH

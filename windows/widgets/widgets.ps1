@@ -2,7 +2,7 @@
 param([string]$Snapshot)
 
 # --- theme / font from widgets.config.json -----------------------------------------
-# The script is written in the "paper" palette with JetBrains Mono. For "theme": "gruvbox" or a
+# The script is written in the "paper" palette with JetBrains Mono. For "theme": "gruvbox" / "vscode" or a
 # different "font", a re-colored copy (widgets.themed.ps1) is generated next to it and run instead.
 if (-not $env:PAPER_WIDGETS_THEMED) {
     $dir0 = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -12,16 +12,26 @@ if (-not $env:PAPER_WIDGETS_THEMED) {
     $font0 = if ($j0 -and $j0.font) { "$($j0.font)" } else { '' }
     if ($theme0 -ne 'paper' -or $font0) {
         $src0 = [IO.File]::ReadAllText($MyInvocation.MyCommand.Path)
-        if ($theme0 -eq 'gruvbox') {
-            $map0 = @{
+        $maps0 = @{
+            gruvbox = @{
                 'FFFFFF' = '282828'; '2F2F2F' = 'EBDBB2'; '8C8C88' = '928374'; 'E4E4E0' = '504945'
                 '5B6FA8' = 'FABD2F'; '5E8A5C' = 'B8BB26'; 'A5803A' = 'FE8019'; 'B5584E' = 'FB4934'
                 'F2F2F2' = '3C3836'; 'EFEFEC' = '3C3836'; 'EDEDED' = '3C3836'; 'EAEAE6' = '3C3836'
                 'E7E7E3' = '3C3836'; 'E4E4E4' = '3C3836'; 'E1E6F0' = '524629'; 'CBCCCD' = '665C54'
-                'B9B9B4' = '665C54'
+                'B9B9B4' = '665C54'; 'OFF' = '665C54'
             }
+            vscode = @{   # VS Code Dark Modern
+                'FFFFFF' = '1F1F1F'; '2F2F2F' = 'CCCCCC'; '8C8C88' = '9D9D9D'; 'E4E4E0' = '2B2B2B'
+                '5B6FA8' = '569CD6'; '5E8A5C' = '89D185'; 'A5803A' = 'CCA700'; 'B5584E' = 'F48771'
+                'F2F2F2' = '313131'; 'EFEFEC' = '313131'; 'EDEDED' = '313131'; 'EAEAE6' = '313131'
+                'E7E7E3' = '313131'; 'E4E4E4' = '313131'; 'E1E6F0' = '264F78'; 'CBCCCD' = '454545'
+                'B9B9B4' = '454545'; 'OFF' = '454545'
+            }
+        }
+        $map0 = $maps0[$theme0]
+        if ($map0) {
             $src0 = [regex]::Replace($src0, '#[0-9A-Fa-f]{6}\b', { param($m) $k = $m.Value.Substring(1).ToUpper(); if ($map0.ContainsKey($k)) { '#' + $map0[$k] } else { $m.Value } })
-            $src0 = $src0.Replace('$OffC = Color ' + '$Line', '$OffC = Color ''#' + '665C54''')   # split literals: the copy must not rewrite this line itself
+            $src0 = $src0.Replace('$OffC = Color ' + '$Line', '$OffC = Color ''#' + $map0['OFF'] + '''')   # split literals: the copy must not rewrite this line itself
         }
         if ($font0) {
             $src0 = $src0.Replace('FontFamily="@FONTS@#' + 'JetBrains Mono, Consolas"', "FontFamily=`"@FONTS@#$font0, Segoe UI`"")

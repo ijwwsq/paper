@@ -1,0 +1,47 @@
+# ── colors: VS Code Dark Modern (editor background, ANSI = editor syntax palette) ─
+[colors]
+draw_bold_text_with_bright_colors = false
+
+[colors.primary]
+background = "#1f1f1f"
+foreground = "#cccccc"
+
+[colors.cursor]
+text = "#1f1f1f"
+cursor = "#aeafad"
+
+[colors.selection]
+text = "CellForeground"
+background = "#264f78"
+
+[colors.search]
+matches = { foreground = "#cccccc", background = "#623315" }
+focused_match = { foreground = "#ffffff", background = "#9e6a03" }
+
+[colors.footer_bar]
+foreground = "#ffffff"
+background = "#0078d4"
+
+[colors.hints]
+start = { foreground = "#ffffff", background = "#0078d4" }
+end = { foreground = "#4daafc", background = "#313131" }
+
+[colors.normal]
+black   = "#3c3c3c"
+red     = "#f44747"
+green   = "#6a9955"
+yellow  = "#dcdcaa"
+blue    = "#569cd6"
+magenta = "#c586c0"
+cyan    = "#4ec9b0"
+white   = "#cccccc"
+
+[colors.bright]
+black   = "#808080"
+red     = "#f48771"
+green   = "#b5cea8"
+yellow  = "#ce9178"
+blue    = "#9cdcfe"
+magenta = "#d7a0d4"
+cyan    = "#4fc1ff"
+white   = "#ffffff"

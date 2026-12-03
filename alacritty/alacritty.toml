@@ -34,7 +34,7 @@ history = 20000
 multiplier = 3
 
 [selection]
-save_to_clipboard = true
+save_to_clipboard = false   # копирование — Ctrl+Shift+C (true ловит OSError 5, когда буфер занят другим процессом)
 
 [mouse]
 hide_when_typing = true
